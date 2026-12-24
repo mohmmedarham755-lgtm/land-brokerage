@@ -163,3 +163,33 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Run `vendor/bin/phpunit` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
 
 </laravel-boost-guidelines>
+
+<!-- bmad:context -->
+<!-- Verified 2026-12-24 against 79ebc2aed9f4e7419b6f42bab8983d60b6c3ab4a. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
+
+## land-brokerage
+
+Sri Lankan land and property marketplace using Laravel 13.48.0, PHP 8.5 (Composer declares `^8.3`), MySQL/MariaDB, Blade, Bootstrap 5, and Vite. Application code is organized under `app/` (HTTP, enums, Eloquent models, services), schema and reference data under `database/`, and localized Blade views and assets under `resources/` and `lang/`; the relational domain covers RBAC, Sri Lankan locations, properties/media, customer CRM, requests, site visits, finance, notifications, and settings. Supported interface locales are English (`en`), Tamil (`ta`), and Sinhala (`si`); BMad planning output is configured for `_bmad-output/`.
+
+## Policy
+
+- Treat existing MySQL/MariaDB data and schema as protected: never run `migrate:fresh`, `db:wipe`, `DROP TABLE`, `TRUNCATE`, database resets, or other destructive database commands.
+- Never edit an applied migration; add a new forward migration for approved schema changes, and obtain explicit approval before running migrations against an existing database.
+- Do not use `composer setup` for this existing installation: `composer.json` defines it to run `key:generate` and `php artisan migrate --force`; use explicit, reviewed setup steps instead.
+- Never print or commit `.env` credentials or local tool configuration; keep `.env`, `.mcp.json`, `opencode.json`, and `storage/logs/` local and ignored.
+- Reuse existing models and relationships; do not fabricate customer, property, or financial records.
+- Keep user-facing copy available in English, Tamil, and Sinhala; update all three locales together and do not remove a supported locale.
+- Use the established palette from `resources/css/app.css`: Forest Green `#123C32`, Gold `#D4B477`, Ivory `#F7F7F2`, and Charcoal `#252A28`.
+
+## Where things are
+
+- Locale routing and validation: `routes/web.php`, `config/locales.php`, and `app/Http/Middleware/SetLocale.php`.
+- Domain code: `app/Enums`, `app/Http`, `app/Models`, and `app/Services`; schema/reference data: `database/migrations` and `database/seeders`.
+- User interface: `resources/views`, `lang/en`, `lang/ta`, `lang/si`, `resources/css/app.css`, and `resources/js/app.js`.
+- Existing local setup and routine commands: `README.md`; executable scripts: `composer.json` and `package.json`.
+
+## Running and verifying
+
+- Preserve PHPUnit's forced MySQL target `land_brokerage_test` in `phpunit.xml`; never point automated tests at the development database.
+
+<!-- /bmad:context -->

@@ -42,6 +42,58 @@ class User extends Authenticatable
         return $this->belongsTo(Role::class, 'role_id');
     }
 
+    public function hasRole(string $role): bool
+    {
+        // Compare using the enum's string value since role is cast to UserRole enum
+        return $this->role->value === $role;
+    }
+
+    public function hasPermission(string $permission): bool
+    {
+        if (! $this->role_id) {
+            return false;
+        }
+
+        return $this->assignedRole->permissions()->where('slug', $permission)->exists();
+    }
+
+    public function hasAnyPermission(array $permissions): bool
+    {
+        foreach ($permissions as $permission) {
+            if ($this->hasPermission($permission)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public function hasAnyRole(array $roles): bool
+    {
+        foreach ($roles as $role) {
+            if ($this->hasRole($role)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->hasRole('admin');
+    }
+
+    public function isStaff(): bool
+    {
+        return $this->hasRole('staff');
+    }
+
+    public function isCustomer(): bool
+    {
+        return $this->hasRole('customer');
+    }
+
     public function legacyRole(): BelongsTo
     {
         return $this->belongsTo(Role::class, 'role', 'slug');
