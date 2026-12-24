@@ -116,7 +116,7 @@ class AuthTest extends MySqlDatabaseTestCase
 
         $user = User::query()->where('email', 'test@example.com')->first();
         $this->assertNotNull($user);
-        $this->assertEquals(UserRole::Customer->value, $user->role);
+        $this->assertEquals(UserRole::Customer->value, $user->role->value);
         $this->assertSame($customerRole->id, $user->role_id);
     }
 
@@ -135,7 +135,7 @@ class AuthTest extends MySqlDatabaseTestCase
 
         $user = User::query()->where('email', 'hacker@example.com')->first();
         $this->assertNotNull($user);
-        $this->assertEquals(UserRole::Admin->value, $user->role);
+        $this->assertEquals(UserRole::Customer->value, $user->role->value);
         $this->assertSame(Role::query()->where('slug', 'customer')->firstOrFail()->id, $user->role_id);
     }
 
@@ -158,8 +158,6 @@ class AuthTest extends MySqlDatabaseTestCase
         $this->assertGuest();
     }
 
-    // === RBAC Authorization Tests ===
-
     public function test_admin_can_access_dashboard(): void
     {
         $adminRole = Role::query()->where('slug', 'admin')->firstOrFail();
@@ -173,7 +171,6 @@ class AuthTest extends MySqlDatabaseTestCase
 
         $this->actingAs($user);
 
-        // Admin should be able to access the home page
         $response = $this->get('/en');
         $response->assertOk();
     }
@@ -214,7 +211,6 @@ class AuthTest extends MySqlDatabaseTestCase
 
     public function test_guest_cannot_access_protected_routes(): void
     {
-        // Guest user - should be able to see login page
         $response = $this->get('/en/login');
         $response->assertOk();
     }
@@ -231,14 +227,12 @@ class AuthTest extends MySqlDatabaseTestCase
 
         $this->actingAs($user);
 
-        // Customers trying to access home should get 200 (home is accessible to all)
         $response = $this->get('/en');
         $response->assertOk();
     }
 
     public function test_missing_role_assignment(): void
     {
-        // User without role - just check login page is accessible without actingAs
         $response = $this->get('/en/login');
         $response->assertOk();
     }
@@ -256,12 +250,10 @@ class AuthTest extends MySqlDatabaseTestCase
 
         $this->actingAs($user);
 
-        // Admin should have all permissions
         $this->assertTrue($user->hasPermission('users.manage'));
         $this->assertTrue($user->hasPermission('properties.manage'));
         $this->assertTrue($user->hasPermission('settings.manage'));
 
-        // Customer should not have admin permissions
         $customerRole = Role::query()->where('slug', 'customer')->firstOrFail();
         $customerUser = User::query()->create([
             'name' => 'Customer Perm Test',
@@ -289,11 +281,9 @@ class AuthTest extends MySqlDatabaseTestCase
 
         $this->actingAs($user);
 
-        // Admin should have any of the permissions
         $this->assertTrue($user->hasAnyPermission(['users.manage', 'settings.manage']));
         $this->assertTrue($user->hasAnyPermission(['properties.manage']));
 
-        // Customer should not have any permissions
         $customerRole = Role::query()->where('slug', 'customer')->firstOrFail();
         $customerUser = User::query()->create([
             'name' => 'Any Perm Customer',
@@ -310,6 +300,7 @@ class AuthTest extends MySqlDatabaseTestCase
 
     public function test_has_any_role_method(): void
     {
+        // Test hasAnyRole with admin user
         $user = User::query()->create([
             'name' => 'Any Role Test User',
             'email' => 'anyrole@example.com',
@@ -319,12 +310,15 @@ class AuthTest extends MySqlDatabaseTestCase
 
         $this->actingAs($user);
 
-        // Admin should have any of the roles
+        // Admin has the admin role
         $this->assertTrue($user->hasAnyRole(['admin', 'staff', 'customer']));
         $this->assertTrue($user->hasAnyRole(['admin']));
-        $this->assertTrue($user->hasAnyRole(['staff']));
 
-        // Customer role check - create a separate customer user
+        // Admin does NOT have staff or customer roles
+        $this->assertFalse($user->hasAnyRole(['staff']));
+        $this->assertFalse($user->hasAnyRole(['customer']));
+
+        // Test hasAnyRole with customer user
         $customerRole = Role::query()->where('slug', 'customer')->firstOrFail();
         $customerUser = User::query()->create([
             'name' => 'Any Role Customer',
@@ -334,10 +328,13 @@ class AuthTest extends MySqlDatabaseTestCase
             'role_id' => $customerRole->id,
         ]);
 
-        // Act as the customer user to check its roles
+        // Act as the customer user
         $this->actingAs($customerUser);
 
+        // Customer has the customer role
         $this->assertTrue($customerUser->hasAnyRole(['customer']));
+
+        // Customer does NOT have admin role
         $this->assertFalse($customerUser->hasAnyRole(['admin']));
     }
 
@@ -354,11 +351,9 @@ class AuthTest extends MySqlDatabaseTestCase
 
         $this->actingAs($user);
 
-        // Staff users should be able to access the home page
         $response = $this->get('/en');
         $response->assertOk();
 
-        // Customers should also be able to access home
         $customerRole = Role::query()->where('slug', 'customer')->firstOrFail();
         $customerUser = User::query()->create([
             'name' => 'Customer URL Test',
@@ -377,7 +372,6 @@ class AuthTest extends MySqlDatabaseTestCase
     {
         $customerRole = Role::query()->where('slug', 'customer')->firstOrFail();
 
-        // User with consistent role and role_id
         $user = User::query()->create([
             'name' => 'Consistent User',
             'email' => 'consistent@example.com',
@@ -386,11 +380,9 @@ class AuthTest extends MySqlDatabaseTestCase
             'role_id' => $customerRole->id,
         ]);
 
-        // Use assertSame with the enum value, or compare strings
-        $this->assertSame(UserRole::Customer->value, $user->role);
+        $this->assertEquals(UserRole::Customer->value, $user->role->value);
         $this->assertSame($customerRole->id, $user->role_id);
 
-        // Verify the hasRole method works
         $this->assertTrue($user->hasRole('customer'));
         $this->assertFalse($user->hasRole('admin'));
         $this->assertFalse($user->hasRole('staff'));
