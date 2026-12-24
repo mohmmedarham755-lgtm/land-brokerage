@@ -1,0 +1,165 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+    --forest-green: #123c32;
+    --gold: #d4b477;
+    --ivory: #f7f7f2;
+    --charcoal: #252a28;
+    --muted-green: #61756d;
+    --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+    --font-display: Georgia, 'Times New Roman', serif;
+}
+
+body {
+    min-width: 320px;
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-family: var(--font-body);
+}
+
+a {
+    color: inherit;
+}
+
+.site-nav {
+    background: var(--ivory);
+    border-bottom: 1px solid rgb(18 60 50 / 10%);
+}
+
+.site-brand {
+    color: var(--forest-green);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+}
+
+.site-brand:hover,
+.site-brand:focus {
+    color: var(--forest-green);
+}
+
+.brand-mark {
+    display: inline-grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+}
+
+.language-link {
+    color: var(--muted-green);
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.language-link:hover,
+.language-link:focus,
+.language-link[aria-current='page'] {
+    color: var(--forest-green);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 0.35rem;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: min(44rem, calc(100vh - 5rem));
+    background:
+        radial-gradient(ellipse at 82% 18%, rgb(212 180 119 / 16%), transparent 32%),
+        linear-gradient(120deg, var(--forest-green), #1a4b3e 68%, #245746);
+    color: var(--ivory);
+}
+
+.hero::after {
+    position: absolute;
+    right: -9rem;
+    bottom: -19rem;
+    width: 38rem;
+    height: 38rem;
+    border: 1px solid rgb(212 180 119 / 30%);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3rem rgb(212 180 119 / 5%), 0 0 0 7rem rgb(212 180 119 / 4%);
+    content: '';
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 54rem;
+}
+
+.hero-eyebrow {
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    max-width: 14ch;
+    margin: 1.5rem 0;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+}
+
+.hero-description {
+    max-width: 38rem;
+    color: rgb(247 247 242 / 78%);
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    line-height: 1.8;
+}
+
+.hero-rule {
+    width: 4rem;
+    height: 2px;
+    margin: 2rem 0;
+    background: var(--gold);
+}
+
+.foundation-note {
+    background: var(--ivory);
+}
+
+.foundation-note h2 {
+    color: var(--forest-green);
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.foundation-note p {
+    max-width: 50rem;
+    color: var(--muted-green);
+    line-height: 1.8;
+}
+
+.site-footer {
+    background: var(--charcoal);
+    color: rgb(247 247 242 / 75%);
+    font-size: 0.85rem;
+}
+
+.site-footer .site-brand {
+    color: var(--ivory);
+}
+
+@media (max-width: 991.98px) {
+    .site-nav .navbar-collapse {
+        padding: 1rem 0;
+    }
+
+    .language-list {
+        align-items: flex-start !important;
+        gap: 1rem !important;
+        padding-top: 0.5rem;
+    }
+}
