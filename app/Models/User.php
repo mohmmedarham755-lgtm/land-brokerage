@@ -50,11 +50,22 @@ class User extends Authenticatable
 
     public function hasPermission(string $permission): bool
     {
-        if (! $this->role_id) {
+        // Authoritative source: the 'role' column (cast to UserRole enum),
+        // matching hasRole(), isAdmin(), isStaff(), isCustomer().
+        // This ensures role-based and permission-based authorization cannot disagree.
+        $roleValue = $this->role?->value;
+
+        if (! $roleValue) {
             return false;
         }
 
-        return $this->assignedRole->permissions()->where('slug', $permission)->exists();
+        $role = Role::where('slug', $roleValue)->first();
+
+        if (! $role) {
+            return false;
+        }
+
+        return $role->permissions()->where('slug', $permission)->exists();
     }
 
     public function hasAnyPermission(array $permissions): bool

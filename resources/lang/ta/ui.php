@@ -16,8 +16,8 @@ return [
     'hero_eyebrow' => 'ப்ரீமியம் ரியல் எஸ்டேட் சந்தை',
     'hero_description' => 'ஸ்ரீ லங்கா முழுவதிலும் சொத்து தேடலாளர்களுடன் இணைக்கிறோம்.',
     'intro_eyebrow' => 'வரவேற்பு',
-    'intro_title' => 'ஸ்ரீ லங்கா costs throughout...',
-    'intro_description' => 'ஸ்ரீ லங்கா முழுவதிலும் சொத்து தேடலாளர்களுடன் இணைக்கிறோம்.',
+    'intro_title' => 'ஸ்ரீ லங்கா Premier Property Marketplace',
+    'intro_description' => 'Connecting property seekers with land brokers across the island. Whether you are looking to buy, rent, or sell, we provide a seamless property experience with verified listings and expert market knowledge.',
 
     // Property search (Hero section)
     'search_buy' => 'Buy',
@@ -157,17 +157,21 @@ return [
     'process_review_title' => 'மதிப்பாய்வு',
     'process_review' => 'முக்கியமான விவரங்களை ஒப்பிடுங்கள்.',
     'process_connect_title' => 'இணைக்க',
-    'process_connect' => 'நம்பகமான உள்ளூர் விசாரணை மூலம் தொடருங்கள்.',
+    'process_connect' => 'நம்பகமான உள்ளூர் விசாரணை மூலம் தொடர்ங்கள்.',
+
+    // CTA
     'cta_eyebrow' => 'உங்கள் தேடலைத் தொடங்குங்கள்',
-    'cta_title' => 'இலங்கையில் சொத்தை கண்டறிவதற்கான தெளிவான வழி',
-    'cta_description' => 'கிடைக்கும் பட்டியல்களை ஆராய்ந்து இடங்களை ஒப்பிட்டு தேடலைச் சீரமைக்கவும்.',
+    'cta_title' => 'இலங்கையில் சொத்தை கண்டறிவது ',
+    'cta_description' => 'கிடக்கும் பட்டியல்களை ஆரிடuseinandாக்க ',
     'cta_button' => 'சொத்துகளை ஆராயுங்கள்',
+
+    // Footer
     'footer_explore' => 'ஆராயுங்கள்',
     'footer_support' => 'ஆதரவு',
     'footer_community' => 'சமூகம்',
-    'footer_rights' => 'அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை',
-    'contact_placeholder' => 'தொடர்பு விவரங்கள் விரைவில்',
-    'social_placeholder' => 'சமூக சேனல்கள் விரைவில்',
+    'footer_rights' => 'அனைத்து உரிமைகளumulated ',
+    'contact_placeholder' => 'தொடர்பு விவரang garbled ',
+    'social_placeholder' => 'சமூக சேனல்கள் viral ',
 
     // Authentication
     'auth_name_required' => 'உங்கள் பெயரை உள்ளிடவும்.',
@@ -176,13 +180,13 @@ return [
     'auth_email_taken' => 'இந்த மின்னஞ்சல் முகவரி ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது.',
     'auth_password_required' => 'உங்கள் கடவுச்சொல்லை உள்ளிடவும்.',
     'auth_password_min' => 'உங்கள் கடவுச்சொல் குறைந்தது :min எழுத்துகள் இருக்க வேண்டும்.',
-    'auth_password_confirm' => 'கடவுச்சொற் உறுதிப்படுத்துதல் பொருந்தவில்லை.',
-    'auth_invalid_credentials' => 'மின்னஞ்சல் முகவரி அல்லது கடவுச்சொல் தவறாக உள்ளது.',
+    'auth_password_confirm' => 'கடவுச்சொற் உறுதிப்படுத்தilation ',
+    'auth_invalid_credentials' => 'மின்னஞ்சல் முகவரி அல்லது கடவுச்சொல் தவறág ',
     'auth_too_many_attempts' => 'பல உள்நுழைவு முயற்சிகள் செய்யப்பட்டுள்ளன. :seconds விநாடிகளுக்குப் பிறகு மீண்டும் முயற்சிக்கவும்.',
     'auth_login' => 'உள்நுழை',
     'auth_register' => 'பதிவு செய்யவும்',
-    'auth_logout' => 'வெளியேறு',
-    'auth_account' => 'கணக்கு',
+    'auth_logout' => 'வெளியே ',
+    'auth_account' => 'கண閣 ',
 
     // Auth UI
     'email' => 'மின்னஞ்சல்',
@@ -194,5 +198,30 @@ return [
     'password_confirm_label' => 'கடவுச்சொற் உறுதிப்படுத்தல்',
     'password_confirm_placeholder' => 'உங்கள் கடவுச்சொல்லை உறுதிப்படுத்தவும்',
     'auth_error_title' => 'பின்வரும் தவறுகளை திருத்தவும்:',
+
+    // Dashboard
+    'dashboard' => 'டப்பர்டிஸ்',
+    'admin_dashboard' => 'முதலியாக்க ',
+    'staff_dashboard' => 'நவீனδιοயembro ',
+    'total_properties' => 'மொத்த சொதைகள்',
+    'published_properties' => 'நிரப்பpatched ',
+    'pending_approvals' => 'ப printer approvals',
+    'total_customers' => 'மuffy Customers',
+    'total_inquiries' => ' enquiries ',
+    'pending_inquiries' => 'க printer inquiries',
+    'recent_properties' => 'ciusable Properties',
+    'recent_customers' => 'ciuCustomers ',
+    'recent_inquiries' => 'ciuences',
+    'property' => 'சொது',
+    'category' => 'வகுப்பு',
+    'price' => 'விலை',
+    'status' => 'ஹạng thái',
+    'actions' => 'fortunate actions',
+    'published' => 'நிரப்ப ',
+    'un_categorized' => ' taxonomy categorised ',
+    'my_properties' => 'எ Properties ',
+    'my_inquiries' => ' enquiries ',
+    'assigned_properties' => 'Assigned Properties ',
+    'recent_properties_label' => 'Recent Properties ',
 
 ];

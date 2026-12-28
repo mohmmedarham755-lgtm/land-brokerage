@@ -399,4 +399,78 @@ class AuthTest extends MySqlDatabaseTestCase
         $response = $this->get('/si/login');
         $response->assertOk();
     }
+
+    public function test_role_and_role_id_mismatch_has_permission_fails(): void
+    // When role and role_id disagree, hasPermission() uses the authoritative 'role' column
+    {
+        // Create a user with role='staff' but role_id pointing to customer role
+        $staffRole = Role::query()->where('slug', 'staff')->firstOrFail();
+        $customerRole = Role::query()->where('slug', 'customer')->firstOrFail();
+
+        $user = User::query()->create([
+            'name' => 'Mismatched User',
+            'email' => 'mismatch@example.com',
+            'password' => bcrypt('password123'),
+            'role' => 'staff',              // authoritative source: staff
+            'role_id' => $customerRole->id, // inconsistent: points to customer
+        ]);
+
+        $this->actingAs($user);
+
+        // hasPermission() uses the authoritative 'role' column (staff),
+        // so staff permissions should be checked, not customer permissions
+        $this->assertTrue($user->hasPermission('properties.manage')); // staff permission
+        $this->assertFalse($user->hasPermission('users.manage'));     // not staff permission
+
+        // hasRole() uses the 'role' column, so isStaff should be true
+        $this->assertTrue($user->hasRole('staff'));
+        $this->assertFalse($user->hasRole('customer'));
+    }
+
+    public function test_role_and_role_id_mismatch_has_role_priority(): void
+    // When role and role_id disagree, hasRole() uses the authoritative 'role' column
+    {
+        $staffRole = Role::query()->where('slug', 'staff')->firstOrFail();
+        $customerRole = Role::query()->where('slug', 'customer')->firstOrFail();
+
+        $user = User::query()->create([
+            'name' => 'Mismatched User 2',
+            'email' => 'mismatch2@example.com',
+            'password' => bcrypt('password123'),
+            'role' => 'staff',              // authoritative: staff
+            'role_id' => $customerRole->id, // inconsistent: points to customer
+        ]);
+
+        $this->actingAs($user);
+
+        // hasRole() uses the 'role' column (authoritative)
+        $this->assertTrue($user->hasRole('staff'));
+        $this->assertFalse($user->hasRole('customer'));
+
+        // Even though role_id points to customer, hasPermission uses 'role' column
+        $this->assertTrue($user->hasPermission('properties.manage'));
+    }
+
+    public function test_role_and_role_id_missing_role_id(): void
+    // When role_id is missing, hasPermission() gracefully handles it using the 'role' column
+    {
+        $staffRole = Role::query()->where('slug', 'staff')->firstOrFail();
+
+        $user = User::query()->create([
+            'name' => 'No Role ID User',
+            'email' => 'noid@example.com',
+            'password' => bcrypt('password123'),
+            'role' => 'staff',
+            // role_id intentionally omitted
+        ]);
+
+        $this->actingAs($user);
+
+        // hasRole() still works using the 'role' column
+        $this->assertTrue($user->hasRole('staff'));
+
+        // hasPermission() gracefully returns false when role value is present but role_id missing
+        // (our implementation uses the 'role' column as authoritative)
+        $this->assertTrue($user->hasPermission('properties.manage'));
+    }
 }
