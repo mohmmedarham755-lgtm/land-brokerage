@@ -8,6 +8,13 @@
             <i class="fas fa-info-circle text-warning me-2"></i> Property Details: {{ $property->title }}
         </h2>
     </div>
+
+    @if (session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
+    @if (session('error'))
+        <div class="alert alert-danger">{{ session('error') }}</div>
+    @endif
 </div>
 
 <div class="row">
@@ -56,8 +63,8 @@
                             <tr>
                                 <td>Status</td>
                                 <td>
-                                    <span class="badge bg-{{ $property->publication_status === 'published' ? 'success' : ($property->publication_status === 'pending' ? 'warning' : 'secondary') }}">
-                                        {{ ucfirst($property->publication_status) }}
+                                    <span class="badge bg-{{ ($property->publication_status->value ?? $property->publication_status) === 'published' ? 'success' : (($property->publication_status->value ?? $property->publication_status) === 'pending' ? 'warning' : 'secondary') }}">
+                                        {{ ucfirst($property->publication_status->value ?? $property->publication_status) }}
                                     </span>
                                 </td>
                             </tr>
@@ -103,6 +110,16 @@
             </div>
         </div>
     </div>
+</div>
+
+<div class="mt-3">
+    <a href="{{ route('staff.properties.edit', $property) }}" class="btn btn-primary">Edit Property</a>
+    @if (($property->publication_status->value ?? $property->publication_status) !== 'published')
+        <form action="{{ route('staff.properties.submit-for-approval', $property) }}" method="POST" class="d-inline">
+            @csrf
+            <button type="submit" class="btn btn-warning">Submit for Admin Approval</button>
+        </form>
+    @endif
 </div>
 
 @endsection

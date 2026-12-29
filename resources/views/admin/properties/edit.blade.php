@@ -84,8 +84,8 @@
                 <select name="measurement_unit" class="form-select" required>
                     <option value="perches" {{ $property->measurement_unit == 'perches' ? 'selected' : '' }}>Perches</option>
                     <option value="acres" {{ $property->measurement_unit == 'acres' ? 'selected' : '' }}>Acres</option>
-                    <option value="square feet" {{ $property->measurement_unit == 'square feet' ? 'selected' : '' }}>Square Feet</option>
-                    <option value="square meters" {{ $property->measurement_unit == 'square meters' ? 'selected' : '' }}>Square Meters</option>
+                    <option value="square_feet" {{ ($property->measurement_unit->value ?? $property->measurement_unit) === 'square_feet' ? 'selected' : '' }}>Square Feet</option>
+                    <option value="square_meters" {{ ($property->measurement_unit->value ?? $property->measurement_unit) === 'square_meters' ? 'selected' : '' }}>Square Meters</option>
                 </select>
             </div>
         </div>
@@ -107,7 +107,11 @@
         <div class="col-md-6">
             <div class="mb-3">
                 <label for="property_type" class="form-label">Property Type</label>
-                <input type="text" name="property_type" class="form-control" value="{{ $property->property_type }}" placeholder="e.g. Residential Land">
+                <select name="property_type" class="form-select" required>
+                    @foreach (\App\Enums\PropertyType::cases() as $propertyType)
+                        <option value="{{ $propertyType->value }}" @selected(($property->property_type->value ?? $property->property_type) === $propertyType->value)>{{ ucfirst($propertyType->value) }}</option>
+                    @endforeach
+                </select>
             </div>
         </div>
     </div>
@@ -163,7 +167,9 @@
                 <select name="availability_status" class="form-select">
                     <option value="available" {{ $property->availability_status == 'available' ? 'selected' : '' }}>Available</option>
                     <option value="rented" {{ $property->availability_status == 'rented' ? 'selected' : '' }}>Rented</option>
-                    <option value="maintenance" {{ $property->availability_status == 'maintenance' ? 'selected' : '' }}>Maintenance</option>
+                    <option value="reserved" {{ ($property->availability_status->value ?? $property->availability_status) === 'reserved' ? 'selected' : '' }}>Reserved</option>
+                    <option value="sold" {{ ($property->availability_status->value ?? $property->availability_status) === 'sold' ? 'selected' : '' }}>Sold</option>
+                    <option value="unavailable" {{ ($property->availability_status->value ?? $property->availability_status) === 'unavailable' ? 'selected' : '' }}>Unavailable</option>
                 </select>
             </div>
         </div>

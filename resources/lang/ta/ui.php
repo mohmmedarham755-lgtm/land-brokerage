@@ -199,6 +199,43 @@ return [
     'password_confirm_placeholder' => 'உங்கள் கடவுச்சொல்லை உறுதிப்படுத்தவும்',
     'auth_error_title' => 'பின்வரும் தவறுகளை திருத்தவும்:',
 
+    // Customer portal
+    'welcome_to_your_dashboard' => 'உங்கள் டயபர்ட் வரவேற்கிறோம்',
+    'customer_profile' => 'பெயர் உள்ளடக்கம்',
+    'profile_completion_status' => 'πrフィール Completeness',
+    'profile_is_complete' => 'μζςt%',
+    'total_inquiries_submitted' => 'θθributed enquiries',
+    'recent_inquiries' => 'μé locale enquiries',
+    'last_5_inquiries' => 'κ 5 enquiries',
+    'no_inquiries_yet' => 'ενν enquiries hardly',
+    'browse_properties' => 'Browse Properties',
+    'favorite_properties' => 'μν extreme Properties',
+    'view_all_properties' => 'θgrano Properties',
+    'my_profile' => 'εn profile',
+    'save_changes' => 'σeμments',
+    'profile_updated_successfully' => 'νn profile(updated successfully.',
+    'validation_errors' => 'ξρικεε errors',
+    'inquiry_submitted_successfully' => 'உptime inquiry submitted successfully.',
+    'inquiry_detail' => 'Inquiry Detail',
+    'back_to_inquiries' => 'Back to Inquiries',
+    'unavailable_property_inquiry' => 'This property is not available for inquiries.',
+    'send_inquiry' => 'Send Inquiry',
+    'contact_name' => 'Contact Name',
+    'contact_email' => 'Contact Email',
+    'contact_phone' => 'Contact Phone',
+    'message' => 'Message',
+    'status' => 'Status',
+
+    // Admin inquiry management
+    'inquiries' => ' enquiries ',
+    'total_inquiries' => ' enquiries ',
+    'no_inquiries_found' => ' enquiries hardly found ',
+    'filter_by_status' => 'உரவினைstanding filter ',
+    'search_inquiries' => ' enquiries search ',
+    'apply_filter' => 'உரவieler apply ',
+    'inquiries_found' => ' enquiries found ',
+    'pages' => ' pages ',
+
     // Dashboard
     'dashboard' => 'டப்பர்டிஸ்',
     'admin_dashboard' => 'முதலியாக்க ',
@@ -223,5 +260,27 @@ return [
     'my_inquiries' => ' enquiries ',
     'assigned_properties' => 'Assigned Properties ',
     'recent_properties_label' => 'Recent Properties ',
+
+'assignment_success' => ' Inquiry assigned to staff member successfully ',
+    'assignment_error' => ' Inquiry assignment failed ',
+    'unassignment_success' => ' Inquiry unassigned successfully ',
+    'unassignment_error' => ' This inquiry is not currently assigned to any staff member ',
+    'staff_member' => ' Staff Member ',
+
+    // Staff inquiry management
+    'staff_inquiries' => ' enquiries staff ',
+    'staff_inquiries_assigned' => ' enquiries staff assigned ',
+    'no_inquiries_assigned' => ' enquiries hardly assigned ',
+    'reassign' => ' reassign ',
+    'unassign' => ' unassign ',
+    'invalid_staff_member' => ' Invalid staff member selected ',
+
+    // Inquiry notes
+    'inquiry_notes' => ' enquiries notes ',
+    'no_notes_yet' => ' enquiries notes hardly ',
+    'add_note' => ' add note ',
+    'save' => ' save ',
+    'delete' => ' delete ',
+    'note' => ' note ',
 
 ];

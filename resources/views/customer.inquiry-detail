@@ -1,0 +1,100 @@
+@extends('customer.layouts.app')
+
+@section('content')
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1>{{ __('ui.inquiry_detail') }} #{{ $inquiry->id }}</h1>
+            <div class="text-muted small">
+                Submitted on {{ \Carbon\Carbon::parse($inquiry->created_at)->format('M d, Y') }}
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <p><strong>{{ __('ui.property') }}:</strong> {{ $inquiry->property->title }}</p>
+            <p><strong>{{ __('ui.contact_name') }}:</strong> {{ $inquiry->contact_name }}</p>
+            <p><strong>{{ __('ui.contact_email') }}:</strong> {{ $inquiry->contact_email }}</p>
+            <p><strong>{{ __('ui.contact_phone') }}:</strong> {{ $inquiry->contact_phone ?: __('ui.not_provided') }}</p>
+            <p><strong>{{ __('ui.message') }}:</strong> {{ \Str::limit($inquiry->message, 200) }}</p>
+            <p><strong>{{ __('ui.status') }}:</strong> {{ $inquiry->status }}</p>
+        </div>
+
+        <div class="col-md-4">
+            <div class="property-summary">
+                <h4>{{ __('ui.property_details') }}</h4>
+                <p><strong>Land Size:</strong> {{ $inquiry->property->land_size }} {{ $inquiry->property->measurement_unit ?? 'perches' }}</p>
+                <p><strong>Price:</strong> {{ $inquiry->property->price }} {{ $inquiry->property->currency }}</p>
+                <p><strong>Type:</strong> {{ $inquiry->property->property_type }}</p>
+                <p><strong>Listing:</strong> {{ $inquiry->property->listing_type }}</p>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    {{-- Conversation History --}}
+    <div class="card mt-3">
+        <div class="card-header">{{ __('ui.conversation_history') }}</div>
+        <div class="card-body">
+            @if($inquiry->messages->isEmpty())
+                <p>{{ __('ui.no_replies_yet') }}</p>
+            @else
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>{{ __('ui.message') }}</th>
+                                <th>{{ __('ui.author') }}</th>
+                                <th>{{ __('ui.created_on') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($inquiry->messages as $message)
+                                <tr>
+                                    <td>{{ \Str::limit($message->message, 150) }}</td>
+                                    <td>
+                                        @if($message->customer_id === Auth::id())
+                                            {{ __('ui.your_reply') }}
+                                        @else]
+                                            {{ $message->customer->name }}
+                                        @endif
+                                    </td>
+                                    <td>{{ \Carbon\Carbon::parse($message->created_at)->format('M d, Y H:i') }}</td>
+                                </tr>
+                            @endforeach>
+                        </tbody>
+                    </table>
+                </div>
+            @endif
+        </div>
+    </div>
+
+    {{-- Customer Reply Form --}}
+    @if(Auth::check() && Auth::user()->isCustomer())
+        @if($inquiry->customerProfile->user_id === Auth::user()->id)
+            <div class="card mt-3">
+                <div class="card-header">{{ __('ui.reply_to_inquiry') }}</div>
+                <div class="card-body">
+                    <form action="{{ route('customer.inquiry.reply.store', ['locale' => app()->getLocale(), 'inquiry' => $inquiry->id]) }}" method="POST">
+                        @csrf
+                        <textarea name="message" class="form-control" rows="3" placeholder="{{ __('ui.your_reply') }}" required></textarea>
+                        <button type="submit" class="btn btn-primary mt-2">{{ __('ui.send_reply') }}</button>
+                    </form>
+                </div>
+            </div>
+        @endif
+        @endif
+    </div>
+
+    <hr>
+
+    <div class="row">
+        <div class="col-12">
+            <a href="{{ route('customer.inquiries', ['locale' => app()->getLocale()]) }}" class="btn btn-secondary">← {{ __('ui.back_to_inquiries') }}</a>
+            <a href="{{ route('customer.properties', ['locale' => app()->getLocale()]) }}" class="btn btn-outline-secondary">{{ __('ui.browse_properties') }}</a>
+        </div>
+    </div>
+</div>
+@endsection

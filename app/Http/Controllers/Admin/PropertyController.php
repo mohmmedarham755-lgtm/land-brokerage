@@ -2,6 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\AvailabilityStatus;
+use App\Enums\ListingType;
+use App\Enums\MeasurementUnit;
+use App\Enums\PropertyType;
+use App\Enums\PublicationStatus;
+use App\Enums\VerificationStatus;
 use App\Http\Controllers\Controller;
 use App\Models\City;
 use App\Models\Property;
@@ -46,19 +52,19 @@ class PropertyController extends Controller
             'description' => 'required|string',
             'address' => 'required|string|max:500',
             'land_size' => 'required|numeric|min:0',
-            'measurement_unit' => 'required|string|in:perches,acres,square feet,square meters',
+            'measurement_unit' => ['required', Rule::enum(MeasurementUnit::class)],
             'price' => 'required|numeric|min:0',
             'currency' => 'sometimes|string|max:3|default:LKR',
-            'property_type' => 'required|string|max:30',
-            'listing_type' => ['required', Rule::in(sale, rental)],
+            'property_type' => ['required', Rule::enum(PropertyType::class)],
+            'listing_type' => ['required', Rule::enum(ListingType::class)],
             'latitude' => 'nullable|numeric|between:-90,90',
             'longitude' => 'nullable|numeric|between:-180,180',
             'road_access' => 'nullable|boolean',
             'water_available' => 'nullable|boolean',
             'electricity_available' => 'nullable|boolean',
-            'ownership_verification_status' => 'sometimes|string|max:20|in:pending,verified,rejected',
-            'publication_status' => 'sometimes|string|max:20|in:draft,published,pending',
-            'availability_status' => 'sometimes|string|max:20|in:available,rented,maintenance',
+            'ownership_verification_status' => ['sometimes', Rule::enum(VerificationStatus::class)],
+            'publication_status' => ['sometimes', Rule::enum(PublicationStatus::class)],
+            'availability_status' => ['sometimes', Rule::enum(AvailabilityStatus::class)],
             'assigned_staff_id' => 'nullable|exists:users,id',
             'created_by' => 'sometimes|exists:users,id',
             'published_at' => 'nullable|date',
@@ -176,19 +182,19 @@ class PropertyController extends Controller
             'description' => 'required|string',
             'address' => 'required|string|max:500',
             'land_size' => 'required|numeric|min:0',
-            'measurement_unit' => 'required|string|in:perches,acres,square feet,square meters',
+            'measurement_unit' => ['required', Rule::enum(MeasurementUnit::class)],
             'price' => 'required|numeric|min:0',
             'currency' => 'sometimes|string|max:3|default:LKR',
-            'property_type' => 'required|string|max:30',
-            'listing_type' => ['required', Rule::in(sale, rental)],
+            'property_type' => ['required', Rule::enum(PropertyType::class)],
+            'listing_type' => ['required', Rule::enum(ListingType::class)],
             'latitude' => 'nullable|numeric|between:-90,90',
             'longitude' => 'nullable|numeric|between:-180,180',
             'road_access' => 'nullable|boolean',
             'water_available' => 'nullable|boolean',
             'electricity_available' => 'nullable|boolean',
-            'ownership_verification_status' => 'sometimes|string|max:20|in:pending,verified,rejected',
-            'publication_status' => 'sometimes|string|max:20|in:draft,published,pending',
-            'availability_status' => 'sometimes|string|max:20|in:available,rented,maintenance',
+            'ownership_verification_status' => ['sometimes', Rule::enum(VerificationStatus::class)],
+            'publication_status' => ['sometimes', Rule::enum(PublicationStatus::class)],
+            'availability_status' => ['sometimes', Rule::enum(AvailabilityStatus::class)],
             'assigned_staff_id' => 'nullable|exists:users,id',
             'published_at' => 'nullable|date',
             'images.*' => 'image|mimes:jpeg,png,jpg|max:2048',
@@ -283,7 +289,7 @@ class PropertyController extends Controller
     public function publish(Property $property)
     {
         // Only admin can publish
-        if ($property->publication_status !== 'draft') {
+        if ($property->publication_status->value !== 'draft') {
             return back()->with('error', 'Property is not in draft status.');
         }
 
@@ -306,7 +312,7 @@ class PropertyController extends Controller
     public function approve(Property $property)
     {
         // Admin approval - change from pending to published
-        if ($property->publication_status !== 'pending') {
+        if ($property->publication_status->value !== 'pending') {
             return back()->with('error', 'Property is not in pending approval status.');
         }
 

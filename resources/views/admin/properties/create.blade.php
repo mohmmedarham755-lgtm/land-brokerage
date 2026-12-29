@@ -48,7 +48,11 @@
         <div class="col-md-6">
             <div class="mb-3">
                 <label for="property_type" class="form-label">Property Type</label>
-                <input type="text" name="property_type" id="property_type" class="form-control" required>
+                <select name="property_type" id="property_type" class="form-select" required>
+                    @foreach (\App\Enums\PropertyType::cases() as $propertyType)
+                        <option value="{{ $propertyType->value }}" @selected(old('property_type') === $propertyType->value)>{{ ucfirst($propertyType->value) }}</option>
+                    @endforeach
+                </select>
             </div>
         </div>
     </div>
@@ -93,8 +97,8 @@
                 <select name="measurement_unit" id="measurement_unit" class="form-select" required>
                     <option value="perches">Perches</option>
                     <option value="acres">Acres</option>
-                    <option value="square feet">Square Feet</option>
-                    <option value="square meters">Square Meters</option>
+                    <option value="square_feet" @selected(old('measurement_unit') === 'square_feet')>Square Feet</option>
+                    <option value="square_meters" @selected(old('measurement_unit') === 'square_meters')>Square Meters</option>
                 </select>
             </div>
         </div>
@@ -187,7 +191,9 @@
                 <select name="availability_status" id="availability_status" class="form-select">
                     <option value="available">Available</option>
                     <option value="rented">Rented</option>
-                    <option value="maintenance">Maintenance</option>
+                    <option value="reserved">Reserved</option>
+                    <option value="sold">Sold</option>
+                    <option value="unavailable">Unavailable</option>
                 </select>
             </div>
         </div>

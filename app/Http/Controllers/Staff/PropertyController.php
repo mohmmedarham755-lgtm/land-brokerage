@@ -2,7 +2,13 @@
 
 namespace App\Http\Controllers\Staff;
 
+use App\Enums\AvailabilityStatus;
+use App\Enums\ListingType;
+use App\Enums\MeasurementUnit;
+use App\Enums\PropertyType;
+use App\Enums\PublicationStatus;
 use App\Http\Controllers\Controller;
+use App\Models\Amenity;
 use App\Models\City;
 use App\Models\Property;
 use App\Models\PropertyCategory;
@@ -28,10 +34,12 @@ class PropertyController extends Controller
     {
         $categories = PropertyCategory::where('is_active', true)->get();
         $cities = City::where('is_active', true)->get();
+        $amenities = Amenity::where('is_active', true)->get();
 
         return view('staff.properties.create', [
             'categories' => $categories,
             'cities' => $cities,
+            'amenities' => $amenities,
         ]);
     }
 
@@ -45,21 +53,19 @@ class PropertyController extends Controller
             'description' => 'required|string',
             'address' => 'required|string|max:500',
             'land_size' => 'required|numeric|min:0',
-            'measurement_unit' => 'required|string|in:perches,acres,square feet,square meters',
+            'measurement_unit' => ['required', Rule::enum(MeasurementUnit::class)],
             'price' => 'required|numeric|min:0',
             'currency' => 'sometimes|string|max:3|default:LKR',
-            'property_type' => 'required|string|max:30',
-            'listing_type' => ['required', Rule::in(sale, rental)],
+            'property_type' => ['required', Rule::enum(PropertyType::class)],
+            'listing_type' => ['required', Rule::enum(ListingType::class)],
             'latitude' => 'nullable|numeric|between:-90,90',
             'longitude' => 'nullable|numeric|between:-180,180',
             'road_access' => 'nullable|boolean',
             'water_available' => 'nullable|boolean',
             'electricity_available' => 'nullable|boolean',
-            'ownership_verification_status' => 'sometimes|string|max:20|in:pending,verified,rejected',
-            'publication_status' => 'sometimes|string|max:20|in:draft,published,pending',
-            'availability_status' => 'sometimes|string|max:20|in:available,rented,maintenance',
             'images.*' => 'image|mimes:jpeg,png,jpg|max:2048',
             'features.*' => 'string|max:100',
+            'amenities.*' => 'exists:amenities,id',
         ]);
 
         $property = Property::create([
@@ -80,9 +86,9 @@ class PropertyController extends Controller
             'road_access' => $validated['road_access'] ?? false,
             'water_available' => $validated['water_available'] ?? false,
             'electricity_available' => $validated['electricity_available'] ?? false,
-            'ownership_verification_status' => $validated['ownership_verification_status'] ?? 'pending',
-            'publication_status' => $validated['publication_status'] ?? 'draft',
-            'availability_status' => $validated['availability_status'] ?? 'available',
+            'ownership_verification_status' => 'pending',
+            'publication_status' => PublicationStatus::Draft->value,
+            'availability_status' => AvailabilityStatus::Available->value,
             'assigned_staff_id' => auth()->id(),
             'created_by' => auth()->id(),
             'published_at' => null,
@@ -114,6 +120,8 @@ class PropertyController extends Controller
             }
         }
 
+        $property->amenities()->sync($request->input('amenities', []));
+
         return redirect()
             ->route('staff.properties.index')
             ->with('success', 'Property created and assigned to you successfully.');
@@ -141,10 +149,15 @@ class PropertyController extends Controller
         }
 
         $categories = PropertyCategory::where('is_active', true)->get();
+        $cities = City::where('is_active', true)->get();
+        $amenities = Amenity::where('is_active', true)->get();
+        $property->load(['category', 'city', 'images', 'features', 'amenities']);
 
         return view('staff.properties.edit', [
             'property' => $property,
             'categories' => $categories,
+            'cities' => $cities,
+            'amenities' => $amenities,
         ]);
     }
 
@@ -163,21 +176,19 @@ class PropertyController extends Controller
             'description' => 'required|string',
             'address' => 'required|string|max:500',
             'land_size' => 'required|numeric|min:0',
-            'measurement_unit' => 'required|string|in:perches,acres,square feet,square meters',
+            'measurement_unit' => ['required', Rule::enum(MeasurementUnit::class)],
             'price' => 'required|numeric|min:0',
             'currency' => 'sometimes|string|max:3|default:LKR',
-            'property_type' => 'required|string|max:30',
-            'listing_type' => ['required', Rule::in(sale, rental)],
+            'property_type' => ['required', Rule::enum(PropertyType::class)],
+            'listing_type' => ['required', Rule::enum(ListingType::class)],
             'latitude' => 'nullable|numeric|between:-90,90',
             'longitude' => 'nullable|numeric|between:-180,180',
             'road_access' => 'nullable|boolean',
             'water_available' => 'nullable|boolean',
             'electricity_available' => 'nullable|boolean',
-            'ownership_verification_status' => 'sometimes|string|max:20|in:pending,verified,rejected',
-            'publication_status' => 'sometimes|string|max:20|in:draft,published,pending',
-            'availability_status' => 'sometimes|string|max:20|in:available,rented,maintenance',
             'images.*' => 'image|mimes:jpeg,png,jpg|max:2048',
             'features.*' => 'string|max:100',
+            'amenities.*' => 'exists:amenities,id',
         ]);
 
         $property->update([
@@ -198,9 +209,6 @@ class PropertyController extends Controller
             'road_access' => $validated['road_access'] ?? false,
             'water_available' => $validated['water_available'] ?? false,
             'electricity_available' => $validated['electricity_available'] ?? false,
-            'ownership_verification_status' => $validated['ownership_verification_status'] ?? 'pending',
-            'publication_status' => $validated['publication_status'] ?? 'draft',
-            'availability_status' => $validated['availability_status'] ?? 'available',
         ]);
 
         // Handle images
@@ -230,6 +238,8 @@ class PropertyController extends Controller
             }
         }
 
+        $property->amenities()->sync($request->input('amenities', []));
+
         return back()->with('success', 'Property updated successfully.');
     }
 
@@ -240,7 +250,7 @@ class PropertyController extends Controller
             abort(403, 'Unauthorized access to this property.');
         }
 
-        if ($property->publication_status === 'published') {
+        if ($property->publication_status->value === 'published') {
             return back()->with('error', 'This property is already published.');
         }
 

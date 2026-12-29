@@ -13,11 +13,22 @@
 <form action="{{ route('staff.properties.store') }}" method="POST" enctype="multipart/form-data">
     @csrf
 
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <div class="row">
         <div class="col-md-6">
             <div class="mb-3">
                 <label for="reference_number" class="form-label">Reference Number</label>
-                <input type="text" name="reference_number" id="reference_number" class="form-control" required>
+                <input type="text" name="reference_number" id="reference_number" class="form-control" value="{{ old('reference_number') }}" required>
+                @error('reference_number') <div class="text-danger small">{{ $message }}</div> @enderror
             </div>
         </div>
         <div class="col-md-6">
@@ -26,7 +37,7 @@
                 <select name="property_category_id" id="property_category_id" class="form-select" required>
                     <option value="">Select Category</option>
                     @foreach ($categories as $category)
-                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                        <option value="{{ $category->id }}" @selected(old('property_category_id') == $category->id)>{{ $category->name }}</option>
                     @endforeach
                 </select>
             </div>
@@ -40,7 +51,7 @@
                 <select name="city_id" id="city_id" class="form-select" required>
                     <option value="">Select City</option>
                     @foreach ($cities as $city)
-                        <option value="{{ $city->id }}">{{ $city->name }}</option>
+                        <option value="{{ $city->id }}" @selected(old('city_id') == $city->id)>{{ $city->name }}</option>
                     @endforeach
                 </select>
             </div>
@@ -48,7 +59,11 @@
         <div class="col-md-6">
             <div class="mb-3">
                 <label for="property_type" class="form-label">Property Type</label>
-                <input type="text" name="property_type" id="property_type" class="form-control" required>
+                <select name="property_type" id="property_type" class="form-select" required>
+                    @foreach (\App\Enums\PropertyType::cases() as $propertyType)
+                        <option value="{{ $propertyType->value }}" @selected(old('property_type') === $propertyType->value)>{{ ucfirst($propertyType->value) }}</option>
+                    @endforeach
+                </select>
             </div>
         </div>
     </div>
@@ -57,15 +72,15 @@
         <div class="col-md-6">
             <div class="mb-3">
                 <label for="title" class="form-label">Title</label>
-                <input type="text" name="title" id="title" class="form-control" required>
+                <input type="text" name="title" id="title" class="form-control" value="{{ old('title') }}" required>
             </div>
         </div>
         <div class="col-md-6">
             <div class="mb-3">
                 <label for="listing_type" class="form-label">Listing Type</label>
                 <select name="listing_type" id="listing_type" class="form-select" required>
-                    <option value="sale">For Sale</option>
-                    <option value="rental">For Rent</option>
+                    <option value="sale" @selected(old('listing_type') === 'sale')>For Sale</option>
+                    <option value="rental" @selected(old('listing_type') === 'rental')>For Rent</option>
                 </select>
             </div>
         </div>
@@ -93,8 +108,8 @@
                 <select name="measurement_unit" id="measurement_unit" class="form-select" required>
                     <option value="perches">Perches</option>
                     <option value="acres">Acres</option>
-                    <option value="square feet">Square Feet</option>
-                    <option value="square meters">Square Meters</option>
+                    <option value="square_feet" @selected(old('measurement_unit') === 'square_feet')>Square Feet</option>
+                    <option value="square_meters" @selected(old('measurement_unit') === 'square_meters')>Square Meters</option>
                 </select>
             </div>
         </div>
@@ -115,23 +130,17 @@
         </div>
         <div class="col-md-6">
             <div class="mb-3">
-                <label for="property_type" class="form-label">Property Type</label>
-                <input type="text" name="property_type" id="property_type" class="form-control" placeholder="e.g. Residential Land">
+                <label for="address" class="form-label">Address</label>
+                <input type="text" name="address" id="address" class="form-control" value="{{ old('address') }}" required>
             </div>
         </div>
     </div>
 
     <div class="row">
-        <div class="col-md-6">
-            <div class="mb-3">
-                <label for="address" class="form-label">Address</label>
-                <input type="text" name="address" id="address" class="form-control" required>
-            </div>
-        </div>
-        <div class="col-md-6">
+        <div class="col-md-12">
             <div class="mb-3">
                 <label for="description" class="form-label">Description</label>
-                <textarea name="description" id="description" class="form-control" rows="3" required></textarea>
+                <textarea name="description" id="description" class="form-control" rows="3" required>{{ old('description') }}</textarea>
             </div>
         </div>
     </div>
@@ -156,39 +165,6 @@
             <div class="mb-3">
                 <label for="electricity_available" class="form-label">Electricity Available</label>
                 <input type="checkbox" name="electricity_available" id="electricity_available" class="form-check-input">
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="mb-3">
-                <label for="ownership_verification_status" class="form-label">Ownership Status</label>
-                <select name="ownership_verification_status" class="form-select">
-                    <option value="pending">Pending</option>
-                    <option value="verified">Verified</option>
-                    <option value="rejected">Rejected</option>
-                </select>
-            </div>
-        </div>
-    </div>
-
-    <div class="row">
-        <div class="col-md-6">
-            <div class="mb-3">
-                <label for="publication_status" class="form-label">Publication Status</label>
-                <select name="publication_status" class="form-select">
-                    <option value="draft">Draft</option>
-                    <option value="published">Published</option>
-                    <option value="pending">Pending Approval</option>
-                </select>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="mb-3">
-                <label for="availability_status" class="form-label">Availability Status</label>
-                <select name="availability_status" class="form-select">
-                    <option value="available">Available</option>
-                    <option value="rented">Rented</option>
-                    <option value="maintenance">Maintenance</option>
-                </select>
             </div>
         </div>
     </div>
@@ -221,7 +197,9 @@
             <div class="mb-3">
                 <label for="amenities" class="form-label">Amenities</label>
                 <select name="amenities[]" id="amenities" class="form-select" multiple>
-                    {{-- Amenities will be loaded via AJAX or shown as checkboxes --}}
+                    @foreach ($amenities as $amenity)
+                        <option value="{{ $amenity->id }}" @selected(in_array($amenity->id, old('amenities', [])))>{{ $amenity->name }}</option>
+                    @endforeach
                 </select>
             </div>
         </div>

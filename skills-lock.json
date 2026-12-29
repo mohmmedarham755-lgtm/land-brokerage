@@ -85,6 +85,13 @@
       "skillPath": "skills/method/bmad-code-review/SKILL.md",
       "computedHash": "22cb735b7db22015c535dc6133ed71a4d9acb8c9062389f1240f4db30813d1e8"
     },
+    "bmad-creative-agent-director": {
+      "source": "bmad-code-org/BMAD-METHOD",
+      "commit": "2047f07bc848a1f92fa28790237092cf3d260427",
+      "sourceType": "github",
+      "skillPath": "skills/creative/bmad-creative-agent-director/SKILL.md",
+      "computedHash": "ee28196ce399652c2c69d4966034c7be782d9ff5117c1f66f6909598a9fbe938"
+    },
     "bmad-customize": {
       "source": "bmad-code-org/BMAD-METHOD",
       "commit": "2047f07bc848a1f92fa28790237092cf3d260427",

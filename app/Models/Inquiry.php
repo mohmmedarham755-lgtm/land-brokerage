@@ -58,6 +58,11 @@ class Inquiry extends Model
         return $this->hasMany(InquiryAttachment::class);
     }
 
+    public function messages(): HasMany
+    {
+        return $this->hasMany(InquiryMessage::class);
+    }
+
     public function assignments(): HasMany
     {
         return $this->hasMany(InquiryAssignment::class);

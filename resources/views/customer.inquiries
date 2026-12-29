@@ -1,0 +1,41 @@
+@extends('customer.layouts.app')
+
+@section('content')
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2>{{ __('ui.inquiries') }}</h2>
+        </div>
+    </div>
+
+    @if($inquiries->isEmpty())
+        <div class="alert alert-info">
+            {{ __('ui.no_inquiries_yet') }}
+        </div>
+    @endif
+
+    <div class="row inquiries-list">
+        @foreach ($inquiries as $inquiry)
+            <div class="col-12 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            {{ __('ui.inquiry_submitted_on', ['date' => \Carbon\Carbon::parse($inquiry->created_at)->format('M d, Y')]) }}
+                            <span class="text-muted float-end small">#{{ $inquiry->id }}</span>
+                        </h5>
+                        <p class="card-text small">
+                            <strong>{{ $inquiry->property->title }}</strong><br>
+                            {{ \Str::limit($inquiry->message, 100) }}
+                        </p>
+                        <p class="card-text text-muted">
+                            <small>{{ __('ui.status') }}: {{ $inquiry->status }}</small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        @endforeach
+    </div>
+
+    {{ $inquiries->links('vendor.pagination.bootstrap-4') }}
+</div>
+@endsection

@@ -222,4 +222,63 @@ return [
     'recent_properties_label' => 'පසුබැඳුම් දේපළ',
     'remember_me' => 'මම සහතිකරන්න',
 
+    // Customer portal
+    'welcome_to_your_dashboard' => 'Welcome to your dashboard',
+    'customer_profile' => 'Customer Profile',
+    'profile_completion_status' => 'Profile completion status',
+    'profile_is_complete' => 'Complete',
+    'total_inquiries_submitted' => 'Total Inquiries Submitted',
+    'recent_inquiries' => 'Recent Inquiries',
+    'last_5_inquiries' => 'Last 5 Inquiries',
+    'no_inquiries_yet' => 'No inquiries yet',
+    'browse_properties' => 'Browse Properties',
+    'favorite_properties' => 'Favorite Properties',
+    'view_all_properties' => 'View All Properties',
+    'my_profile' => 'My Profile',
+    'save_changes' => 'Save Changes',
+    'profile_updated_successfully' => 'Your profile has been updated successfully.',
+    'validation_errors' => 'Validation errors',
+    'inquiry_submitted_successfully' => 'Your inquiry has been submitted successfully.',
+    'inquiry_detail' => 'Inquiry Detail',
+    'back_to_inquiries' => 'Back to Inquiries',
+    'unavailable_property_inquiry' => 'This property is not available for inquiries.',
+    'send_inquiry' => 'Send Inquiry',
+    'contact_name' => 'Contact Name',
+    'contact_email' => 'Contact Email',
+    'contact_phone' => 'Contact Phone',
+    'message' => 'Message',
+    'status' => 'Status',
+
+    // Admin inquiry management
+    'inquiries' => 'Inquiries',
+    'total_inquiries' => 'Total Inquiries',
+    'no_inquiries_found' => 'No inquiries found',
+    'filter_by_status' => 'Filter by Status',
+    'search_inquiries' => 'Search inquiries',
+    'apply_filter' => 'Apply Filter',
+    'inquiries_found' => 'Inquiries found',
+    'pages' => 'pages',
+
+'assignment_success' => 'Inquiry assigned to staff member successfully',
+    'assignment_error' => 'Inquiry assignment failed',
+    'unassignment_success' => 'Inquiry unassigned successfully',
+    'unassignment_error' => 'This inquiry is not currently assigned to any staff member',
+    'staff_member' => 'Staff Member',
+
+    // Staff inquiry management
+    'staff_inquiries' => 'Inquiries',
+    'staff_inquiries_assigned' => 'Assigned Inquiries',
+    'no_inquiries_assigned' => 'No inquiries assigned',
+    'reassign' => 'Reassign',
+    'unassign' => 'Unassign',
+    'invalid_staff_member' => 'Invalid staff member selected',
+
+    // Inquiry notes
+    'inquiry_notes' => 'Inquiries',
+    'no_notes_yet' => 'No notes yet',
+    'add_note' => 'Add Note',
+    'save' => 'Save',
+    'delete' => 'Delete',
+    'note' => 'Note',
+
 ];

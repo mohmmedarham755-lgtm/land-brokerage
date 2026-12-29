@@ -2,6 +2,16 @@
 
 @section('content')
 
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 <div class="row mb-4">
     <div class="col-12">
         <h2 class="page-title">
@@ -26,9 +36,9 @@
         <tbody>
             @foreach ($properties as $property)
             <tr>
-                <td>{{ $index + 1 }}</td>
+                <td>{{ $loop->iteration }}</td>
                 <td>
-                    <a href="{{ property_route($property) }}">{{ $property->title }}</a>
+                    <a href="{{ route('staff.properties.show', ['locale' => app()->getLocale(), 'property' => $property]) }}">{{ $property->title }}</a>
                 </td>
                 <td>
                     @if ($property->category)
@@ -40,17 +50,14 @@
                 <td>{{ $property->city ? $property->city->name : 'Not assigned' }}</td>
                 <td>{{ number_format($property->price, 2) . ' LKR' }}</td>
                 <td>
-                    <span class="badge bg-{{ $property->publication_status === 'published' ? 'success' : ($property->publication_status === 'pending' ? 'warning' : 'secondary') }}">
-                        {{ ucfirst($property->publication_status) }}
+                    <span class="badge bg-{{ ($property->publication_status->value ?? $property->publication_status) === 'published' ? 'success' : (($property->publication_status->value ?? $property->publication_status) === 'pending' ? 'warning' : 'secondary') }}">
+                        {{ ucfirst($property->publication_status->value ?? $property->publication_status) }}
                     </span>
                 </td>
                 <td>
                     <div class="btn-group btn-group-sm">
                         <a href="{{ route('staff.properties.show', $property) }}" class="btn btn-outline-info"><i class="fas fa-eye"></i></a>
-                        <form action="{{ route('staff.properties.edit', $property) }}" method="POST" style="display:inline">
-                            @csrf @method('PUT')
-                            <button type="submit" class="btn btn-outline-primary"><i class="fas fa-edit"></i></button>
-                        </form>
+                        <a href="{{ route('staff.properties.edit', $property) }}" class="btn btn-outline-primary"><i class="fas fa-edit"></i></a>
                         <form action="{{ route('staff.properties.submit-for-approval', $property) }}" method="POST" style="display:inline">
                             @csrf
                             <button type="submit" class="btn btn-outline-warning" onclick="return confirm('Submit for admin approval?')">Submit for Approval</button>

@@ -16,5 +16,6 @@ abstract class MySqlDatabaseTestCase extends TestCase
 
         $this->assertSame('mysql', DB::connection()->getDriverName());
         $this->assertSame('land_brokerage_test', DB::connection()->getDatabaseName());
+        $this->assertNotSame('land_brokerage_db', DB::connection()->getDatabaseName());
     }
 }
