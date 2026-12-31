@@ -114,6 +114,114 @@
 
 <div class="row mt-4">
     <div class="col-12">
+        <h4 class="text-dark mb-3">
+            <i class="fas fa-money-bill-wave text-warning me-2"></i> {{ __('ui.financial_summary') }}
+        </h4>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card text-white bg-success o-hidden h-100">
+            <div class="card-body">
+                <div class="card-icon">
+                    <i class="fas fa-arrow-circle-down"></i>
+                </div>
+                <div class="mr-2 h5">{{ number_format($totalReceivedPayments ?? 0, 2) }} LKR</div>
+                <div class="small text-white opacity-50">{{ __('ui.total_received_payments') }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card text-white bg-warning o-hidden h-100">
+            <div class="card-body">
+                <div class="card-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="mr-2 h5">{{ number_format($pendingPayments ?? 0, 2) }} LKR</div>
+                <div class="small text-white opacity-50">{{ __('ui.pending_payments') }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card text-white bg-danger o-hidden h-100">
+            <div class="card-body">
+                <div class="card-icon">
+                    <i class="fas fa-ban"></i>
+                </div>
+                <div class="mr-2 h5">{{ number_format($cancelledPayments ?? 0, 2) }} LKR</div>
+                <div class="small text-white opacity-50">{{ __('ui.cancelled_payments') }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card text-white bg-info o-hidden h-100">
+            <div class="card-body">
+                <div class="card-icon">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <div class="mr-2 h5">{{ number_format($totalCommissions ?? 0, 2) }} LKR</div>
+                <div class="small text-white opacity-50">{{ __('ui.total_commissions') }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card text-white bg-success o-hidden h-100">
+            <div class="card-body">
+                <div class="card-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="mr-2 h5">{{ number_format($paidCommissions ?? 0, 2) }} LKR</div>
+                <div class="small text-white opacity-50">{{ __('ui.paid_commissions') }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card text-white bg-warning o-hidden h-100">
+            <div class="card-body">
+                <div class="card-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="mr-2 h5">{{ number_format($unpaidCommissions ?? 0, 2) }} LKR</div>
+                <div class="small text-white opacity-50">{{ __('ui.unpaid_commissions') }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card text-white bg-danger o-hidden h-100">
+            <div class="card-body">
+                <div class="card-icon">
+                    <i class="fas fa-minus-circle"></i>
+                </div>
+                <div class="mr-2 h5">{{ number_format($totalExpenses ?? 0, 2) }} LKR</div>
+                <div class="small text-white opacity-50">{{ __('ui.total_expenses') }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card text-white bg-primary o-hidden h-100">
+            <div class="card-body">
+                <div class="card-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="mr-2 h5">{{ number_format($netFinancialSummary ?? 0, 2) }} LKR</div>
+                <div class="small text-white opacity-50">{{ __('ui.net_financial_summary') }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
         <div class="card o-hidden h-100">
             <div class="card-body p-0">
                 <div class="table-responsive">
@@ -138,9 +246,9 @@
                             ?>
                             <tr>
                                 <td><?php echo $index + 1; ?></td>
-                                <td>
-                                    <a href="{{ property_route($property) }}">{{ $property->translations->first()?->name ?? $property->name ?? 'Unnamed Property' }}</a>
-                                </td>
+<td>
+    <a href="{{ route('admin.properties.show', ['locale' => app()->getLocale(), 'property' => $property->id]) }}">{{ $property->translations->first()?->name ?? $property->title ?? 'Unnamed Property' }}</a>
+</td>
                                 <td>
                                     <?php 
                                     $cat = $property->category; 
@@ -152,6 +260,11 @@
                                     <span class="badge bg-success px-3 py-1">
                                         Published
                                     </span>
+                                </td>
+                                <td>
+                                    @can('manage properties')
+                                    <a href="{{ route('admin.properties.show', ['locale' => app()->getLocale(), 'property' => $property->id]) }}" class="btn btn-sm btn-primary">View</a>
+                                    @endcan
                                 </td>
                             </tr>
                             <?php endforeach; ?>

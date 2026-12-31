@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\MeasurementUnit;
 use App\Enums\RequestStatus;
 use App\Enums\VerificationStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -24,6 +25,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
     'verification_status',
     'status',
     'verified_by',
+    'assigned_staff_id',
+    'internal_notes',
 ])]
 class SellRequest extends Model
 {
@@ -34,6 +37,7 @@ class SellRequest extends Model
         return [
             'land_size' => 'decimal:4',
             'expected_price' => 'decimal:2',
+            'measurement_unit' => MeasurementUnit::class,
             'verification_status' => VerificationStatus::class,
             'status' => RequestStatus::class,
         ];
@@ -52,5 +56,10 @@ class SellRequest extends Model
     public function verifier(): BelongsTo
     {
         return $this->belongsTo(User::class, 'verified_by');
+    }
+
+    public function assignedStaff(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assigned_staff_id');
     }
 }

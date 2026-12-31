@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Staff;
 use App\Http\Controllers\Controller;
 use App\Models\Inquiry;
 use App\Models\InquiryAssignment;
+use App\Services\EmailNotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -116,7 +117,7 @@ class StaffInquiryController extends Controller
 
         if (! $status || ! in_array($status, $validStatuses)) {
             return back()
-                ->with('error', 'Invalid status value. Valid statuses: ' . implode(', ', $validStatuses));
+                ->with('error', 'Invalid status value. Valid statuses: '.implode(', ', $validStatuses));
         }
 
         // Set converted_at if status is 'converted'
@@ -133,7 +134,11 @@ class StaffInquiryController extends Controller
             $inquiryData['follow_up_at'] = $request->follow_up_at;
         }
 
+        $oldStatus = $inquiry->status;
+
         $inquiry->update($inquiryData);
+
+        app(EmailNotificationService::class)->sendInquiryStatusUpdated($inquiry, $oldStatus);
 
         return back()
             ->with('success', 'Inquiry status updated successfully.');

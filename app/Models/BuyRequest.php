@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\MeasurementUnit;
 use App\Enums\RequestStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
@@ -23,6 +24,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
     'purpose',
     'additional_requirements',
     'status',
+    'assigned_staff_id',
+    'internal_notes',
 ])]
 class BuyRequest extends Model
 {
@@ -35,6 +38,7 @@ class BuyRequest extends Model
             'budget_max' => 'decimal:2',
             'land_size_min' => 'decimal:4',
             'land_size_max' => 'decimal:4',
+            'measurement_unit' => MeasurementUnit::class,
             'status' => RequestStatus::class,
         ];
     }
@@ -62,5 +66,10 @@ class BuyRequest extends Model
     public function propertyCategory(): BelongsTo
     {
         return $this->belongsTo(PropertyCategory::class);
+    }
+
+    public function assignedStaff(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assigned_staff_id');
     }
 }

@@ -27,10 +27,12 @@ class AuthTest extends MySqlDatabaseTestCase
             'role_id' => $customerRole->id,
         ]);
 
-        $response = $this->post('/en/login', [
+        $this->get('/en/login');
+
+        $response = $this->post('/en/login', array_merge([
             'email' => 'customer@example.com',
             'password' => 'password123',
-        ]);
+        ], ['_token' => csrf_token()]));
 
         $response->assertRedirect(route('home', ['locale' => 'en']));
         $this->assertAuthenticatedAs($user);
@@ -47,17 +49,21 @@ class AuthTest extends MySqlDatabaseTestCase
             'role_id' => $customerRole->id,
         ]);
 
-        $response = $this->post('/en/login', [
+        $this->get('/en/login');
+
+        $response = $this->post('/en/login', array_merge([
             'email' => 'customer@example.com',
             'password' => 'wrongpassword',
-        ]);
+        ], ['_token' => csrf_token()]));
 
         $response->assertSessionHasErrors('email');
     }
 
     public function test_customer_login_missing_fields(): void
     {
-        $response = $this->post('/en/login', []);
+        $this->get('/en/login');
+
+        $response = $this->post('/en/login', array_merge([], ['_token' => csrf_token()]));
 
         $response->assertSessionHasErrors(['email', 'password']);
     }
@@ -66,12 +72,14 @@ class AuthTest extends MySqlDatabaseTestCase
     {
         $customerRole = Role::query()->where('slug', 'customer')->firstOrFail();
 
-        $response = $this->post('/en/register', [
+        $this->get('/en/register');
+
+        $response = $this->post('/en/register', array_merge([
             'name' => 'New Customer',
             'email' => 'newcustomer@example.com',
             'password' => 'password123',
             'password_confirmation' => 'password123',
-        ]);
+        ], ['_token' => csrf_token()]));
 
         $response->assertRedirect(route('home', ['locale' => 'en']));
         $this->assertAuthenticated();
@@ -93,12 +101,14 @@ class AuthTest extends MySqlDatabaseTestCase
             'role_id' => $customerRole->id,
         ]);
 
-        $response = $this->post('/en/register', [
+        $this->get('/en/register');
+
+        $response = $this->post('/en/register', array_merge([
             'name' => 'New Customer',
             'email' => 'existing@example.com',
             'password' => 'password123',
             'password_confirmation' => 'password123',
-        ]);
+        ], ['_token' => csrf_token()]));
 
         $response->assertSessionHasErrors('email');
     }
@@ -107,12 +117,14 @@ class AuthTest extends MySqlDatabaseTestCase
     {
         $customerRole = Role::query()->where('slug', 'customer')->firstOrFail();
 
-        $this->post('/en/register', [
+        $this->get('/en/register');
+
+        $this->post('/en/register', array_merge([
             'name' => 'Test Customer',
             'email' => 'test@example.com',
             'password' => 'password123',
             'password_confirmation' => 'password123',
-        ]);
+        ], ['_token' => csrf_token()]));
 
         $user = User::query()->where('email', 'test@example.com')->first();
         $this->assertNotNull($user);
@@ -124,14 +136,16 @@ class AuthTest extends MySqlDatabaseTestCase
     {
         $adminRole = Role::query()->where('slug', 'admin')->firstOrFail();
 
-        $this->post('/en/register', [
+        $this->get('/en/register');
+
+        $this->post('/en/register', array_merge([
             'name' => 'Hacker',
             'email' => 'hacker@example.com',
             'password' => 'password123',
             'password_confirmation' => 'password123',
             'role' => 'admin',
             'role_id' => $adminRole->id,
-        ]);
+        ], ['_token' => csrf_token()]));
 
         $user = User::query()->where('email', 'hacker@example.com')->first();
         $this->assertNotNull($user);
@@ -151,8 +165,9 @@ class AuthTest extends MySqlDatabaseTestCase
         ]);
 
         $this->actingAs($user);
+        $this->get('/en');
 
-        $response = $this->post('/en/logout');
+        $response = $this->post('/en/logout', ['_token' => csrf_token()]);
 
         $response->assertRedirect(route('home', ['locale' => 'en']));
         $this->assertGuest();

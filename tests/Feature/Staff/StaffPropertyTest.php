@@ -90,8 +90,9 @@ class StaffPropertyTest extends MySqlDatabaseTestCase
         $template = $this->createProperty();
 
         $this->actingAs($staff);
+        $this->get('/en/staff/properties');
 
-        $response = $this->post('/en/staff/properties', $this->validPropertyPayload($template));
+        $response = $this->post('/en/staff/properties', array_merge($this->validPropertyPayload($template), ['_token' => csrf_token()]));
 
         $response->assertSessionHasNoErrors();
         $this->assertDatabaseHas('properties', [
@@ -114,9 +115,10 @@ class StaffPropertyTest extends MySqlDatabaseTestCase
         $payload['measurement_unit'] = 'square feet';
 
         $this->actingAs($staff);
+        $this->get('/en/staff/properties/create');
 
         $this->from('/en/staff/properties/create')
-            ->post('/en/staff/properties', $payload)
+            ->post('/en/staff/properties', array_merge($payload, ['_token' => csrf_token()]))
             ->assertRedirect('/en/staff/properties/create')
             ->assertSessionHasErrors(['listing_type', 'property_type', 'measurement_unit']);
     }
@@ -139,9 +141,10 @@ class StaffPropertyTest extends MySqlDatabaseTestCase
         $payload['created_by'] = null;
 
         $this->actingAs($staff);
+        $this->get('/en/staff/properties/'.$property->id.'/edit');
 
         $response = $this->from('/en/staff/properties/'.$property->id.'/edit')
-            ->put("/en/staff/properties/{$property->id}", $payload);
+            ->put("/en/staff/properties/{$property->id}", array_merge($payload, ['_token' => csrf_token()]));
 
         $response->assertSessionHasNoErrors();
         $property->refresh();
@@ -161,10 +164,12 @@ class StaffPropertyTest extends MySqlDatabaseTestCase
         $property->save();
 
         $this->actingAs($otherStaff);
+        $this->get('/en/staff/properties');
 
-        $this->put("/en/staff/properties/{$property->id}", [
+        $this->put("/en/staff/properties/{$property->id}", array_merge([
             'title' => 'IDOR attempt',
-        ])->assertForbidden();
+            '_token' => csrf_token(),
+        ]))->assertForbidden();
     }
 
     public function test_staff_can_submit_owned_property_for_admin_approval(): void
@@ -176,8 +181,9 @@ class StaffPropertyTest extends MySqlDatabaseTestCase
         $property->save();
 
         $this->actingAs($staff);
+        $this->get('/en/staff/properties');
 
-        $this->post("/en/staff/properties/{$property->id}/submit-for-approval")
+        $this->post("/en/staff/properties/{$property->id}/submit-for-approval", ['_token' => csrf_token()])
             ->assertSessionHas('success');
 
         $property->refresh();
@@ -193,8 +199,9 @@ class StaffPropertyTest extends MySqlDatabaseTestCase
         $property->save();
 
         $this->actingAs($staff);
+        $this->get('/en/staff/properties');
 
-        $this->post("/en/staff/properties/{$property->id}/publish")
+        $this->post("/en/staff/properties/{$property->id}/publish", ['_token' => csrf_token()])
             ->assertSessionHas('error');
 
         $property->refresh();
@@ -241,8 +248,9 @@ class StaffPropertyTest extends MySqlDatabaseTestCase
         $staff = $this->createStaff('staff-empty@example.com');
 
         $this->actingAs($staff);
+        $this->get('/en/staff/properties/create');
 
-        $this->post('/en/staff/properties', [])
+        $this->post('/en/staff/properties', array_merge([], ['_token' => csrf_token()]))
             ->assertSessionHasErrors([
                 'reference_number',
                 'property_category_id',

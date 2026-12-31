@@ -2,6 +2,32 @@
 
 @section('title', __('ui.hero_title').' | '.__('ui.brand'))
 
+@push('head')
+@if ($properties->isNotEmpty())
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "{{ __('ui.latest_title') }}",
+    "itemListElement": [
+        @foreach ($properties as $index => $property)
+        {
+            "@type": "RealEstateListing",
+            "position": {{ $index + 1 }},
+            "name": "{{ $property->title }}",
+            "url": "{{ route('home', ['locale' => app()->getLocale()]) }}",
+            "price": "{{ $property->price }}",
+            "priceCurrency": "{{ $property->currency }}"
+        }@if (! $loop->last)
+        ,
+        @endif
+        @endforeach
+    ]
+}
+</script>
+@endif
+@endpush
+
 @section('content')
     <section class="hero">
         <div class="container">

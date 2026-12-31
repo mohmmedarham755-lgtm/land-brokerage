@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Inquiry;
 use App\Models\InquiryAssignment;
+use App\Services\EmailNotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -25,13 +26,13 @@ class AdminInquiryController extends Controller
         $keyword = $request->filled('keyword') ? $request->keyword : null;
         if ($keyword) {
             $query->where(function ($q) use ($keyword) {
-                $q->where('inquiries.message', 'like', '%' . $keyword . '%')
-                    ->orWhere('inquiries.contact_name', 'like', '%' . $keyword . '%')
-                    ->orWhere('inquiries.contact_email', 'like', '%' . $keyword . '%')
-                    ->orWhere('inquiries.contact_phone', 'like', '%' . $keyword . '%')
+                $q->where('inquiries.message', 'like', '%'.$keyword.'%')
+                    ->orWhere('inquiries.contact_name', 'like', '%'.$keyword.'%')
+                    ->orWhere('inquiries.contact_email', 'like', '%'.$keyword.'%')
+                    ->orWhere('inquiries.contact_phone', 'like', '%'.$keyword.'%')
                     ->orWhere(function ($q) use ($keyword) {
-                        $q->where('properties.title', 'like', '%' . $keyword . '%')
-                            ->orWhere('properties.address', 'like', '%' . $keyword . '%');
+                        $q->where('properties.title', 'like', '%'.$keyword.'%')
+                            ->orWhere('properties.address', 'like', '%'.$keyword.'%');
                     });
             });
         }
@@ -45,6 +46,7 @@ class AdminInquiryController extends Controller
             ->through(function ($item) {
                 // Format created_at for display
                 $item->formatted_date = $item->created_at->format('M d, Y H:i');
+
                 return $item;
             });
 
@@ -140,7 +142,7 @@ class AdminInquiryController extends Controller
 
         if (! $status || ! in_array($status, $validStatuses)) {
             return back()
-                ->with('error', 'Invalid status value. Valid statuses: ' . implode(', ', $validStatuses));
+                ->with('error', 'Invalid status value. Valid statuses: '.implode(', ', $validStatuses));
         }
 
         // Set converted_at if status is 'converted'
@@ -157,7 +159,11 @@ class AdminInquiryController extends Controller
             $inquiryData['follow_up_at'] = $request->follow_up_at;
         }
 
+        $oldStatus = $inquiry->status;
+
         $inquiry->update($inquiryData);
+
+        app(EmailNotificationService::class)->sendInquiryStatusUpdated($inquiry, $oldStatus);
 
         return back()
             ->with('success', 'Inquiry status updated successfully.');

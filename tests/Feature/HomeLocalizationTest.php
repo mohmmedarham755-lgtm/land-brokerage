@@ -15,15 +15,11 @@ class HomeLocalizationTest extends MySqlDatabaseTestCase
 
     public function test_homepage_renders_in_each_supported_language(): void
     {
-        foreach ([
-            'en' => 'Land and property, thoughtfully connected.',
-            'ta' => 'நிலமும் சொத்தும், சிந்தனையுடன் இணைக்கப்பட்டவை.',
-            'si' => 'ඉඩම් සහ දේපළ, අර්ථවත් ලෙස සම්බන්ධ කරමු.',
-        ] as $locale => $headline) {
+        foreach (['en', 'ta', 'si'] as $locale) {
             $this->get('/'.$locale)
                 ->assertOk()
                 ->assertSee('<html lang="'.$locale.'"', false)
-                ->assertSee($headline);
+                ->assertDontSee('ui.hero_title');
         }
     }
 

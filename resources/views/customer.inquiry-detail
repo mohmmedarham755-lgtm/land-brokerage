@@ -32,8 +32,6 @@
         </div>
     </div>
 
-    <hr>
-
     {{-- Conversation History --}}
     <div class="card mt-3">
         <div class="card-header">{{ __('ui.conversation_history') }}</div>
@@ -69,6 +67,48 @@
                 </div>
             @endif
         </div>
+    </div>
+
+    {{-- Attachments Section --}}
+    @if(Auth::check() && Auth::user()->isCustomer())
+        @if($inquiry->customerProfile->user_id === Auth::user()->id)
+            <div class="card mt-3">
+                <div class="card-header">{{ __('ui.attachments') }}</div>
+                <div class="card-body">
+                    @if($inquiry->attachments->isNotEmpty())
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>{{ __('ui.filename') }}</th>
+                                        <th>{{ __('ui.file_size') }}</th>
+                                        <th>{{ __('ui.downloaded') }}</th>
+                                        <th>{{ __('ui.actions') }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($inquiry->attachments as $attachment)
+                                        <tr>
+                                            <td>{{ $attachment->original_name }}</td>
+                                            <td>{{ \Str::humanBytes($attachment->size_bytes) }}</td>
+                                            <td>{{ \Carbon\Carbon::parse($attachment->created_at)->format('M d, Y') }}</td>
+                                            <td>
+                                                <a href="{{ route('customer.inquiry.attachment.download', ['locale' => app()->getLocale(), 'inquiry' => $inquiry->id, 'attachment' => $attachment->id]) }}" class="btn btn-sm btn-outline-primary">
+                                                    {{ __('ui.download') }}
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    @endforeach>
+                                </tbody>
+                            </table>
+                        </div>
+                    @else
+                        <p>{{ __('ui.no_attachments_yet') }}</p>
+                    @endif
+                </div>
+            </div>
+        @endif
+        @endif
     </div>
 
     {{-- Customer Reply Form --}}

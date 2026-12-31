@@ -165,6 +165,16 @@ class User extends Authenticatable
         return $this->hasMany(SellRequest::class, 'verified_by');
     }
 
+    public function assignedBuyRequests(): HasMany
+    {
+        return $this->hasMany(BuyRequest::class, 'assigned_staff_id');
+    }
+
+    public function assignedSellRequests(): HasMany
+    {
+        return $this->hasMany(SellRequest::class, 'assigned_staff_id');
+    }
+
     public function siteVisits(): HasMany
     {
         return $this->hasMany(SiteVisit::class, 'assigned_staff_id');

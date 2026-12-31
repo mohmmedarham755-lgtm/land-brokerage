@@ -56,9 +56,9 @@
                 </td>
                 <td>
                     <div class="btn-group btn-group-sm">
-                        <a href="{{ route('staff.properties.show', $property) }}" class="btn btn-outline-info"><i class="fas fa-eye"></i></a>
-                        <a href="{{ route('staff.properties.edit', $property) }}" class="btn btn-outline-primary"><i class="fas fa-edit"></i></a>
-                        <form action="{{ route('staff.properties.submit-for-approval', $property) }}" method="POST" style="display:inline">
+                        <a href="{{ route('staff.properties.show', ['locale' => app()->getLocale(), 'property' => $property]) }}" class="btn btn-outline-info"><i class="fas fa-eye"></i></a>
+                        <a href="{{ route('staff.properties.edit', ['locale' => app()->getLocale(), 'property' => $property]) }}" class="btn btn-outline-primary"><i class="fas fa-edit"></i></a>
+                        <form action="{{ route('staff.properties.submit-for-approval', ['locale' => app()->getLocale(), 'property' => $property]) }}" method="POST" style="display:inline">
                             @csrf
                             <button type="submit" class="btn btn-outline-warning" onclick="return confirm('Submit for admin approval?')">Submit for Approval</button>
                         </form>

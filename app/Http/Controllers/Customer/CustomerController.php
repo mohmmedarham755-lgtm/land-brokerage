@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\CustomerProfile;
 use App\Models\Inquiry;
 use App\Models\Property;
+use App\Services\EmailNotificationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -361,6 +362,9 @@ class CustomerController extends Controller
             'source' => $validated['source'] ?? 'website',
             'status' => 'new',
         ]);
+
+        app(EmailNotificationService::class)->sendInquirySubmitted($inquiry);
+        app(EmailNotificationService::class)->sendInquiryNewAdminAlert($inquiry);
 
         return redirect()
             ->route('customer.inquiries')

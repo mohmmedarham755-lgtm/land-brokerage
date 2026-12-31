@@ -9,7 +9,7 @@
     </div>
 </div>
 
-<form action="{{ route('staff.properties.update', $property) }}" method="POST" enctype="multipart/form-data">
+<form action="{{ route('staff.properties.update', ['locale' => app()->getLocale(), 'property' => $property]) }}" method="POST" enctype="multipart/form-data">
     @csrf
     @method('PUT')
 
@@ -139,6 +139,6 @@
     </div>
 
     <button type="submit" class="btn btn-primary">Save Changes</button>
-    <a href="{{ route('staff.properties.show', $property) }}" class="btn btn-link">Cancel</a>
+    <a href="{{ route('staff.properties.show', ['locale' => app()->getLocale(), 'property' => $property]) }}" class="btn btn-link">Cancel</a>
 </form>
 @endsection

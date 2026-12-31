@@ -10,7 +10,7 @@
     </div>
 </div>
 
-<form action="{{ route('staff.properties.store') }}" method="POST" enctype="multipart/form-data">
+<form action="{{ route('staff.properties.store', ['locale' => app()->getLocale()]) }}" method="POST" enctype="multipart/form-data">
     @csrf
 
     @if ($errors->any())
@@ -210,7 +210,7 @@
             <button type="submit" class="btn btn-primary">
                 <i class="fas fa-save me-2"></i> Create Property
             </button>
-            <a href="{{ route('staff.properties.index') }}" class="btn btn-link">Cancel</a>
+            <a href="{{ route('staff.properties.index', ['locale' => app()->getLocale()]) }}" class="btn btn-link">Cancel</a>
         </div>
     </div>
 </form>

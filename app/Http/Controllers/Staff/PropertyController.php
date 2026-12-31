@@ -33,7 +33,7 @@ class PropertyController extends Controller
     public function create()
     {
         $categories = PropertyCategory::where('is_active', true)->get();
-        $cities = City::where('is_active', true)->get();
+        $cities = City::get();
         $amenities = Amenity::where('is_active', true)->get();
 
         return view('staff.properties.create', [
@@ -55,7 +55,7 @@ class PropertyController extends Controller
             'land_size' => 'required|numeric|min:0',
             'measurement_unit' => ['required', Rule::enum(MeasurementUnit::class)],
             'price' => 'required|numeric|min:0',
-            'currency' => 'sometimes|string|max:3|default:LKR',
+            'currency' => 'sometimes|string|max:3',
             'property_type' => ['required', Rule::enum(PropertyType::class)],
             'listing_type' => ['required', Rule::enum(ListingType::class)],
             'latitude' => 'nullable|numeric|between:-90,90',
@@ -127,7 +127,7 @@ class PropertyController extends Controller
             ->with('success', 'Property created and assigned to you successfully.');
     }
 
-    public function show(Property $property)
+    public function show(string $locale, Property $property)
     {
         // Staff can only view their own assigned properties
         if ($property->assigned_staff_id !== auth()->id()) {
@@ -141,7 +141,7 @@ class PropertyController extends Controller
         ]);
     }
 
-    public function edit(Property $property)
+    public function edit(string $locale, Property $property)
     {
         // Staff can only edit their own assigned properties
         if ($property->assigned_staff_id !== auth()->id()) {
@@ -149,7 +149,7 @@ class PropertyController extends Controller
         }
 
         $categories = PropertyCategory::where('is_active', true)->get();
-        $cities = City::where('is_active', true)->get();
+        $cities = City::get();
         $amenities = Amenity::where('is_active', true)->get();
         $property->load(['category', 'city', 'images', 'features', 'amenities']);
 
@@ -161,7 +161,7 @@ class PropertyController extends Controller
         ]);
     }
 
-    public function update(Request $request, Property $property)
+    public function update(Request $request, string $locale, Property $property)
     {
         // Staff can only edit their own assigned properties
         if ($property->assigned_staff_id !== auth()->id()) {
@@ -178,7 +178,7 @@ class PropertyController extends Controller
             'land_size' => 'required|numeric|min:0',
             'measurement_unit' => ['required', Rule::enum(MeasurementUnit::class)],
             'price' => 'required|numeric|min:0',
-            'currency' => 'sometimes|string|max:3|default:LKR',
+            'currency' => 'sometimes|string|max:3',
             'property_type' => ['required', Rule::enum(PropertyType::class)],
             'listing_type' => ['required', Rule::enum(ListingType::class)],
             'latitude' => 'nullable|numeric|between:-90,90',
@@ -243,7 +243,7 @@ class PropertyController extends Controller
         return back()->with('success', 'Property updated successfully.');
     }
 
-    public function submitForApproval(Property $property)
+    public function submitForApproval(string $locale, Property $property)
     {
         // Staff can submit their property for admin approval
         if ($property->assigned_staff_id !== auth()->id()) {
@@ -260,7 +260,7 @@ class PropertyController extends Controller
         return back()->with('success', 'Property submitted for admin approval successfully.');
     }
 
-    public function publish(Property $property)
+    public function publish(string $locale, Property $property)
     {
         // Staff cannot publish - only admin can
         if ($property->assigned_staff_id !== auth()->id()) {

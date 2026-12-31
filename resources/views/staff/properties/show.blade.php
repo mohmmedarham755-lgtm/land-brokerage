@@ -113,9 +113,9 @@
 </div>
 
 <div class="mt-3">
-    <a href="{{ route('staff.properties.edit', $property) }}" class="btn btn-primary">Edit Property</a>
+    <a href="{{ route('staff.properties.edit', ['locale' => app()->getLocale(), 'property' => $property]) }}" class="btn btn-primary">Edit Property</a>
     @if (($property->publication_status->value ?? $property->publication_status) !== 'published')
-        <form action="{{ route('staff.properties.submit-for-approval', $property) }}" method="POST" class="d-inline">
+        <form action="{{ route('staff.properties.submit-for-approval', ['locale' => app()->getLocale(), 'property' => $property]) }}" method="POST" class="d-inline">
             @csrf
             <button type="submit" class="btn btn-warning">Submit for Admin Approval</button>
         </form>
